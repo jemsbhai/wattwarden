@@ -653,3 +653,72 @@ any measurement ran:
    static power times bench-measured decode time per token (avg_ts),
    identifiable because threads vary decode time at fixed bytes. The
    2-parameter model is reported alongside it.
+
+---
+
+## EXP-006: x86 replication of the bench/served thread-scaling divergence
+
+**Date:** planned 2026-11-29
+**Researcher:** Muntaser Syed
+**Type:** computational
+**Status:** planned
+
+### Purpose
+Replication run for the INFOTEH-JAHORINA 2027 manuscript
+(github.com/jemsbhai/wattwarden-infoteh), whose central result is the
+EXP-002 serving collapse on Neoverse V2. This experiment tests whether
+that result is a property of the serving stack or of the Arm silicon.
+
+### Hypothesis
+The EXP-002 collapse is a property of the llama.cpp serving stack,
+not of Neoverse V2. Prediction: on an x86-64 host, llama-bench
+generation throughput (Q4_0) rises or plateaus from t8 to the full
+thread count while llama-server throughput at the full thread count
+falls materially below its own mid-range peak (the Axion pattern:
+peak at half the threads, ~40% collapse at full count). If served
+throughput instead tracks the benchmark to the full count, the effect
+is Arm-specific and the manuscript's scope narrows accordingly.
+Either outcome is a result and will be reported as measured.
+
+### Independent Variables
+- Executable: llama-bench vs llama-server (via the wattwarden sweep)
+- Threads: {1, 2, 4, 8, 16}, capped at the host's logical CPU count
+  by the sweep driver; the effective list is recorded in the frozen
+  config
+- Quantization: Q4_0 primary; Q4_K_M and Q8_0 carried by the sweep
+
+### Dependent Variables / Metrics
+- Generation tokens/s (llama-bench JSON; sweep client-side clock)
+- TTFT ms (sweep only)
+
+### Control Conditions
+- Same llama.cpp commit 6fed9f6ff, same GGUF files from the pinned
+  HuggingFace source in scripts/provision_axion.sh, same prompts
+  file and prompt_index 0, n_predict 128, seed 42
+- Repetitions: 5 per cell (bench); 5 plus 1 warmup (sweep)
+
+### Protocol
+1. Record the environment (lscpu, OS, compiler versions) into
+   environment.txt in the experiment directory.
+2. Build llama.cpp generic Release at the pinned commit (x86; the
+   KleidiAI flag is Arm-only and out of scope here).
+3. llama-bench, Q4_0, threads {1, 2, 4, 8, 16}, 5 reps, JSON output.
+   (Extension beyond EXP-001's {8, 16} cells, recorded here so the
+   bench curve is complete on this host.)
+4. wattwarden sweep with configs/exp006_x86.yaml (frozen copy into
+   the experiment directory at execution).
+5. File raw outputs under experiments/exp_006_x86_replication/ and
+   summarize here and in findings.md.
+
+### Deviations to record if they occur
+- WSL2 instead of bare-metal Linux: thread scheduling differs; the
+  run would be reported with that limitation, not silently.
+- Fewer than 16 logical CPUs: the thread set caps and the "full
+  count" conditions read as the capped maximum.
+- Laptop thermal throttling: record any visible power/thermal state;
+  a sustained-clock caveat applies to laptop hosts regardless.
+
+### Artifacts
+- experiments/exp_006_x86_replication/
+- scripts/exp006_x86_replication.sh
+- configs/exp006_x86.yaml
