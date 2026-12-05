@@ -764,3 +764,60 @@ both architectures (Axion: peak t8 92.8, t16 52.4, -43.5%).
   were staged aside, the sweep ran against a fresh directory, and
   the staged files were merged back, giving the registered layout.
   No data was lost or re-measured.
+
+## EXP-007: strengthening arms for the INFOTEH manuscript
+
+**Date:** pre-registered 2026-12-05
+**Researcher:** Muntaser Syed
+**Type:** computational
+**Status:** planned
+
+### Purpose
+Five arms that test the robustness and shape of the EXP-002/EXP-006
+bench/served divergence before the INFOTEH-JAHORINA 2027 submission:
+onset shape, OS-level counters, concurrent clients, a second model
+size, and a current llama.cpp version. All arms run on the EXP-006
+host class (rented Lambda Cloud instance, Intel Xeon Platinum 8358,
+30 vCPUs, Ubuntu 22.04) with the pinned llama.cpp commit 6fed9f6ff
+except EXP-007e, which is the version arm.
+
+### Arms, hypotheses, and analysis plans (fixed before any data)
+
+- **EXP-007a onset sweep.** Served Q4_0 (1.5B), threads
+  {8,10,12,14,16,20,24,30}, sweep protocol unchanged
+  (configs/exp007_onset.yaml). Discriminator: if the cliff is an
+  absolute thread-count property of the stack, served throughput
+  falls to <=80% of the t8 value by t16 and stays at or below that
+  level at t20, t24, and t30. If it tracks the host's core count,
+  throughput recovers materially (>80% of t8) somewhere in
+  t20..t30. Report the full curve either way.
+- **EXP-007b profiling.** Served Q4_0 at t8 and t16, 5 sequential
+  requests per condition (scripts/exp007_profiling.py). Counters
+  fixed in advance: system context switches, server-process
+  voluntary and nonvoluntary context switches, server CPU time,
+  and perf stat (context-switches, cpu-migrations, page-faults)
+  if the VM permits perf. No directional prediction is registered
+  for individual counters; the arm is characterization, and any
+  mechanism language in the write-up must be supported by these
+  counters or labeled conjecture.
+- **EXP-007c concurrency.** One llama-server, Q4_0, threads {8,16},
+  concurrency {2,4} simultaneous clients, 3 rounds per cell after
+  warmup (scripts/exp007_concurrency.py). Metric: aggregate
+  generation throughput (total predicted tokens / batch wall
+  time). Prediction: aggregate t16 < aggregate t8 at both
+  concurrency levels (the collapse persists under concurrency).
+- **EXP-007d second model.** Qwen2.5-7B-Instruct Q4_0, bench
+  (llama-bench -p 512 -n 128, 5 invocations) and served sweep at
+  t8 and t16 (configs/exp007_model7b.yaml). Prediction: same
+  divergence sign (bench t16 > bench t8; served t16 < served t8).
+- **EXP-007e version check.** llama.cpp at master HEAD at execution
+  time (commit recorded in the artifacts), generic build, Q4_0
+  1.5B, bench and served at t8 and t16 (configs/exp007_head.yaml).
+  Open check, no prediction: report whether the divergence
+  persists at that commit.
+
+### Artifacts
+- experiments/exp_007a_onset/, exp_007b_profiling/,
+  exp_007c_concurrency/, exp_007d_model7b/, exp_007e_head/
+- scripts/exp007_concurrency.py, scripts/exp007_profiling.py
+- configs/exp007_onset.yaml, exp007_model7b.yaml, exp007_head.yaml

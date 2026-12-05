@@ -1,0 +1,27 @@
+# EXP-007e current-HEAD sweep configuration (Q4_0 1.5B, t8/t16,
+# run against a llama.cpp master build instead of the pinned commit).
+
+server:
+  url: http://127.0.0.1:8080
+  api_key: none
+
+models:
+  - name: qwen2.5-1.5b-instruct-q4_0
+    gguf: models/qwen2.5-1.5b-instruct-q4_0.gguf
+    quant: Q4_0
+
+sweep:
+  threads: [8, 16]
+  n_predict: 128
+  repetitions: 5
+  seed: 42
+  prompts_file: configs/prompts.txt
+  prompt_index: 0
+  port: 8091
+
+hosts:
+  replication_host:
+    provider: local
+    shape: Lambda Cloud 1x A10 instance (CPU model recorded at execution)
+    arch: x86-64
+    role: EXP-007e llama.cpp version dependence check

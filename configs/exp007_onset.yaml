@@ -1,0 +1,27 @@
+# EXP-007a onset sweep configuration (Q4_0 only, dense thread grid).
+# Mirrors configs/base.yaml sweep parameters except the thread list.
+
+server:
+  url: http://127.0.0.1:8080
+  api_key: none
+
+models:
+  - name: qwen2.5-1.5b-instruct-q4_0
+    gguf: models/qwen2.5-1.5b-instruct-q4_0.gguf
+    quant: Q4_0
+
+sweep:
+  threads: [8, 10, 12, 14, 16, 20, 24, 30]
+  n_predict: 128
+  repetitions: 5
+  seed: 42
+  prompts_file: configs/prompts.txt
+  prompt_index: 0
+  port: 8091
+
+hosts:
+  replication_host:
+    provider: local
+    shape: Lambda Cloud 1x A10 instance (CPU model recorded at execution)
+    arch: x86-64
+    role: EXP-007a collapse-onset sweep on the EXP-006 x86 host class
