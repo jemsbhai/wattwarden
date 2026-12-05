@@ -138,3 +138,14 @@ ggml cpu repack path. The generic build's optimization is measured,
 not assumed; single-kernel weight streaming matches bandwidth-priced
 decode. Performix could not symbolize the dlopen'd backend (documented
 limitation); it attested the silicon (Neoverse-V2, MIDR 0x410fd4f1).
+
+### 2026-12-05 -- EXP-006: the t16 serving collapse is not Arm-specific
+
+**Key result:** on an x86 host (Xeon Platinum 8358, 30 vCPUs), the
+EXP-002 pattern reproduces. llama-bench tg128 Q4_0 rises
+monotonically to t16 (92.71 tok/s) while served generation peaks at
+t8 for every quant and collapses at t16: Q4_0 60.70 to 30.20
+(-50.3%), Q4_K_M 56.65 to 29.78 (-47.4%), Q8_0 39.24 to 25.64
+(-34.7%). The collapse is a property of the llama.cpp serving
+stack, not of Neoverse V2. Host and execution deviations are
+recorded in LOGBOOK EXP-006. Raw: experiments/exp_006_x86_replication/.

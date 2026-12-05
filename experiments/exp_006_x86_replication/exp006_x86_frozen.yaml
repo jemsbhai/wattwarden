@@ -1,0 +1,34 @@
+# EXP-006 x86 replication sweep configuration. Mirrors configs/base.yaml
+# sweep parameters exactly; only the host block differs. A frozen copy
+# goes into experiments/exp_006_x86_replication/ at execution time.
+
+server:
+  url: http://127.0.0.1:8080
+  api_key: none
+
+models:
+  - name: qwen2.5-1.5b-instruct-q4_0
+    gguf: models/qwen2.5-1.5b-instruct-q4_0.gguf
+    quant: Q4_0
+  - name: qwen2.5-1.5b-instruct-q4_k_m
+    gguf: models/qwen2.5-1.5b-instruct-q4_k_m.gguf
+    quant: Q4_K_M
+  - name: qwen2.5-1.5b-instruct-q8_0
+    gguf: models/qwen2.5-1.5b-instruct-q8_0.gguf
+    quant: Q8_0
+
+sweep:
+  threads: [1, 2, 4, 8, 16]
+  n_predict: 128
+  repetitions: 5
+  seed: 42
+  prompts_file: configs/prompts.txt
+  prompt_index: 0
+  port: 8091
+
+hosts:
+  replication_host:
+    provider: local
+    shape: 4090 laptop (CPU model recorded at execution)
+    arch: x86-64
+    role: EXP-006 replication of the EXP-002 thread-scaling sweep

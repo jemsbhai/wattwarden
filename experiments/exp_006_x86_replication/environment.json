@@ -1,0 +1,10 @@
+{
+  "platform": "Linux-6.8.0-1064-nvidia-x86_64-with-glibc2.35",
+  "machine": "x86_64",
+  "python": "3.10.12",
+  "cpu_count": 30,
+  "hostname": "129-159-107-110",
+  "captured_utc": "2026-12-05T05:47:06Z",
+  "server_bin": "/home/ubuntu/wwbench/llama.cpp/build-generic/bin/llama-server",
+  "server_version": "version: 0.1.0-dev (build 10436, commit 6fed9f6ff)\nbuilt with GNU 11.4.0 for Linux x86_64"
+}

@@ -658,10 +658,10 @@ any measurement ran:
 
 ## EXP-006: x86 replication of the bench/served thread-scaling divergence
 
-**Date:** planned 2026-11-29
+**Date:** planned 2026-11-29; executed 2026-12-05
 **Researcher:** Muntaser Syed
 **Type:** computational
-**Status:** planned
+**Status:** complete
 
 ### Purpose
 Replication run for the INFOTEH-JAHORINA 2027 manuscript
@@ -722,3 +722,45 @@ Either outcome is a result and will be reported as measured.
 - experiments/exp_006_x86_replication/
 - scripts/exp006_x86_replication.sh
 - configs/exp006_x86.yaml
+
+### Results (2026-12-05)
+
+Hypothesis CONFIRMED. On the x86 host the collapse reproduces with
+the same shape as on Neoverse V2, so it is a property of the
+llama.cpp serving stack, not of the Arm silicon.
+
+llama-bench tg128, Q4_0 (mean of 5 reps, tok/s): t1 10.66,
+t2 20.43, t4 37.07, t8 62.45, t16 92.71. The benchmark rises
+monotonically to t16, as predicted.
+
+Served generation (wattwarden sweep, mean of 5 reps, tok/s):
+
+| Quant  | t1    | t2    | t4    | t8 (peak) | t16   | t16 vs peak |
+|--------|-------|-------|-------|-----------|-------|-------------|
+| Q4_0   | 10.99 | 20.46 | 36.30 | 60.70     | 30.20 | -50.3%      |
+| Q4_K_M | 10.70 | 19.52 | 34.56 | 56.65     | 29.78 | -47.4%      |
+| Q8_0   | 7.28  | 13.34 | 23.96 | 39.24     | 25.64 | -34.7%      |
+
+Served tracks the benchmark closely through t8 (Q4_0: 60.70 served
+vs 62.45 bench) and then diverges: at t16 the benchmark reaches
+92.71 while served falls to 30.20. The served peak sits at t8 on
+both architectures (Axion: peak t8 92.8, t16 52.4, -43.5%).
+
+### Deviations from the pre-registration
+
+- Host: the run executed on a rented Lambda Cloud 1x A10 instance
+  (Intel Xeon Platinum 8358, 30 vCPUs, Ubuntu 22.04, bare-metal
+  Linux) instead of the planned 4090 laptop under WSL2. The laptop
+  attempt was abandoned on toolchain grounds (Ubuntu 20.04: no
+  cmake >= 3.18, no Python >= 3.10 in supported repos) at the
+  user's direction. Thread set, pinned llama.cpp commit
+  6fed9f6ff, models, prompts, and repetitions are as registered.
+  The frozen sweep config's host block still names the laptop; the
+  captured environment.txt / environment.json record the actual
+  host.
+- Execution: scripts/exp006_x86_replication.sh pre-creates the
+  experiment directory for the bench outputs, which the sweep CLI
+  then refuses (experiments are append-only). The bench outputs
+  were staged aside, the sweep ran against a fresh directory, and
+  the staged files were merged back, giving the registered layout.
+  No data was lost or re-measured.
