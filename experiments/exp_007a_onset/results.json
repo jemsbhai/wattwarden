@@ -1,0 +1,282 @@
+{
+  "qwen2.5-1.5b-instruct-q4_0_t8": {
+    "condition": {
+      "model_name": "qwen2.5-1.5b-instruct-q4_0",
+      "gguf_path": "/home/ubuntu/wattwarden/models/qwen2.5-1.5b-instruct-q4_0.gguf",
+      "quant": "Q4_0",
+      "threads": 8
+    },
+    "summary": {
+      "n": 5,
+      "ttft_ms": {
+        "mean": 23.503159799986406,
+        "stdev": 1.5232196299571552,
+        "min": 22.54313399998864,
+        "max": 26.19260299996995
+      },
+      "gen_tok_s": {
+        "mean": 57.502006475573445,
+        "stdev": 1.0152061384551174,
+        "min": 55.86907718396865,
+        "max": 58.38773853560328
+      },
+      "e2e_s": {
+        "mean": 1.449900844199999,
+        "stdev": 0.02481683835835864,
+        "min": 1.4276141789999883,
+        "max": 1.4905690150000055
+      },
+      "output_tokens": {
+        "mean": 82.0,
+        "stdev": 0.0,
+        "min": 82.0,
+        "max": 82.0
+      }
+    }
+  },
+  "qwen2.5-1.5b-instruct-q4_0_t10": {
+    "condition": {
+      "model_name": "qwen2.5-1.5b-instruct-q4_0",
+      "gguf_path": "/home/ubuntu/wattwarden/models/qwen2.5-1.5b-instruct-q4_0.gguf",
+      "quant": "Q4_0",
+      "threads": 10
+    },
+    "summary": {
+      "n": 5,
+      "ttft_ms": {
+        "mean": 22.18020479998586,
+        "stdev": 1.957823073413475,
+        "min": 20.41762999999719,
+        "max": 25.187619000007544
+      },
+      "gen_tok_s": {
+        "mean": 65.60043964027895,
+        "stdev": 0.045675907463928266,
+        "min": 65.52969916207938,
+        "max": 65.63477319782295
+      },
+      "e2e_s": {
+        "mean": 1.2721723126000029,
+        "stdev": 0.0015322201560441643,
+        "min": 1.2708735559999695,
+        "max": 1.2747140130000503
+      },
+      "output_tokens": {
+        "mean": 82.0,
+        "stdev": 0.0,
+        "min": 82.0,
+        "max": 82.0
+      }
+    }
+  },
+  "qwen2.5-1.5b-instruct-q4_0_t12": {
+    "condition": {
+      "model_name": "qwen2.5-1.5b-instruct-q4_0",
+      "gguf_path": "/home/ubuntu/wattwarden/models/qwen2.5-1.5b-instruct-q4_0.gguf",
+      "quant": "Q4_0",
+      "threads": 12
+    },
+    "summary": {
+      "n": 5,
+      "ttft_ms": {
+        "mean": 20.26273899999751,
+        "stdev": 0.9127293614305498,
+        "min": 19.053109000026325,
+        "max": 21.625427999993008
+      },
+      "gen_tok_s": {
+        "mean": 71.72831034592188,
+        "stdev": 2.336181962536226,
+        "min": 67.89596034387036,
+        "max": 73.8536575329474
+      },
+      "e2e_s": {
+        "mean": 1.1644651608000003,
+        "stdev": 0.03836583054277431,
+        "min": 1.1304641790000005,
+        "max": 1.227953379999974
+      },
+      "output_tokens": {
+        "mean": 82.0,
+        "stdev": 0.0,
+        "min": 82.0,
+        "max": 82.0
+      }
+    }
+  },
+  "qwen2.5-1.5b-instruct-q4_0_t14": {
+    "condition": {
+      "model_name": "qwen2.5-1.5b-instruct-q4_0",
+      "gguf_path": "/home/ubuntu/wattwarden/models/qwen2.5-1.5b-instruct-q4_0.gguf",
+      "quant": "Q4_0",
+      "threads": 14
+    },
+    "summary": {
+      "n": 5,
+      "ttft_ms": {
+        "mean": 20.291425599998547,
+        "stdev": 0.9795759382471645,
+        "min": 18.661382999994203,
+        "max": 21.258027999977003
+      },
+      "gen_tok_s": {
+        "mean": 75.01552389925159,
+        "stdev": 1.9169706304639524,
+        "min": 73.28810050757878,
+        "max": 78.07682564642133
+      },
+      "e2e_s": {
+        "mean": 1.1139594630000034,
+        "stdev": 0.027640169653659324,
+        "min": 1.0710042609999846,
+        "max": 1.140129978999994
+      },
+      "output_tokens": {
+        "mean": 82.0,
+        "stdev": 0.0,
+        "min": 82.0,
+        "max": 82.0
+      }
+    }
+  },
+  "qwen2.5-1.5b-instruct-q4_0_t16": {
+    "condition": {
+      "model_name": "qwen2.5-1.5b-instruct-q4_0",
+      "gguf_path": "/home/ubuntu/wattwarden/models/qwen2.5-1.5b-instruct-q4_0.gguf",
+      "quant": "Q4_0",
+      "threads": 16
+    },
+    "summary": {
+      "n": 5,
+      "ttft_ms": {
+        "mean": 38.70147480000696,
+        "stdev": 0.9055172365573245,
+        "min": 38.210620000029394,
+        "max": 40.31385600001158
+      },
+      "gen_tok_s": {
+        "mean": 30.545904836785002,
+        "stdev": 0.13895444426193806,
+        "min": 30.301168472032657,
+        "max": 30.637895595340083
+      },
+      "e2e_s": {
+        "mean": 2.7232304050000153,
+        "stdev": 0.013174379480977879,
+        "min": 2.7146592080000005,
+        "max": 2.7464801240000156
+      },
+      "output_tokens": {
+        "mean": 82.0,
+        "stdev": 0.0,
+        "min": 82.0,
+        "max": 82.0
+      }
+    }
+  },
+  "qwen2.5-1.5b-instruct-q4_0_t20": {
+    "condition": {
+      "model_name": "qwen2.5-1.5b-instruct-q4_0",
+      "gguf_path": "/home/ubuntu/wattwarden/models/qwen2.5-1.5b-instruct-q4_0.gguf",
+      "quant": "Q4_0",
+      "threads": 20
+    },
+    "summary": {
+      "n": 5,
+      "ttft_ms": {
+        "mean": 43.4977695999919,
+        "stdev": 0.8146451835854875,
+        "min": 42.96175799998991,
+        "max": 44.92444999999634
+      },
+      "gen_tok_s": {
+        "mean": 26.51312872523596,
+        "stdev": 0.1504800588621206,
+        "min": 26.26419995149929,
+        "max": 26.668530428354288
+      },
+      "e2e_s": {
+        "mean": 3.1363852307999878,
+        "stdev": 0.01757994796244454,
+        "min": 3.117774168999972,
+        "max": 3.1654191639999567
+      },
+      "output_tokens": {
+        "mean": 82.0,
+        "stdev": 0.0,
+        "min": 82.0,
+        "max": 82.0
+      }
+    }
+  },
+  "qwen2.5-1.5b-instruct-q4_0_t24": {
+    "condition": {
+      "model_name": "qwen2.5-1.5b-instruct-q4_0",
+      "gguf_path": "/home/ubuntu/wattwarden/models/qwen2.5-1.5b-instruct-q4_0.gguf",
+      "quant": "Q4_0",
+      "threads": 24
+    },
+    "summary": {
+      "n": 5,
+      "ttft_ms": {
+        "mean": 48.1951433999825,
+        "stdev": 0.9884365752932318,
+        "min": 47.68117099996516,
+        "max": 49.951596000028076
+      },
+      "gen_tok_s": {
+        "mean": 23.61086888182473,
+        "stdev": 0.029642978491525016,
+        "min": 23.576747561871617,
+        "max": 23.648877179113278
+      },
+      "e2e_s": {
+        "mean": 3.5211763277999806,
+        "stdev": 0.0046977091575000855,
+        "min": 3.515076234999981,
+        "max": 3.525704515999962
+      },
+      "output_tokens": {
+        "mean": 82.0,
+        "stdev": 0.0,
+        "min": 82.0,
+        "max": 82.0
+      }
+    }
+  },
+  "qwen2.5-1.5b-instruct-q4_0_t30": {
+    "condition": {
+      "model_name": "qwen2.5-1.5b-instruct-q4_0",
+      "gguf_path": "/home/ubuntu/wattwarden/models/qwen2.5-1.5b-instruct-q4_0.gguf",
+      "quant": "Q4_0",
+      "threads": 30
+    },
+    "summary": {
+      "n": 5,
+      "ttft_ms": {
+        "mean": 55.98315160000311,
+        "stdev": 1.206177762939383,
+        "min": 54.32110300000659,
+        "max": 56.98964999999134
+      },
+      "gen_tok_s": {
+        "mean": 19.876874915098306,
+        "stdev": 0.08582809174047408,
+        "min": 19.77966659898127,
+        "max": 19.997903653902654
+      },
+      "e2e_s": {
+        "mean": 4.181441598000004,
+        "stdev": 0.01806023181968662,
+        "min": 4.155506776000038,
+        "max": 4.2024766179999915
+      },
+      "output_tokens": {
+        "mean": 82.0,
+        "stdev": 0.0,
+        "min": 82.0,
+        "max": 82.0
+      }
+    }
+  }
+}

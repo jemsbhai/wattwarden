@@ -6,7 +6,7 @@ server:
 
 models:
   - name: qwen2.5-7b-instruct-q4_0
-    gguf: models/qwen2.5-7b-instruct-q4_0.gguf
+    gguf: models/qwen2.5-7b-instruct-q4_0-00001-of-00002.gguf  # upstream ships Q4_0 sharded; llama.cpp loads both shards from the first
     quant: Q4_0
 
 sweep:

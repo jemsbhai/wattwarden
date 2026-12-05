@@ -1,0 +1,28 @@
+{
+ "t8": {
+  "threads": 8,
+  "reps": 5,
+  "total_tokens": 470,
+  "wall_s": 8.208035230636597,
+  "tok_s": 57.2609627996867,
+  "sys_ctxt_delta": 3317,
+  "proc_voluntary_delta": 475,
+  "proc_nonvoluntary_delta": 0,
+  "proc_cpu_s": 65.57,
+  "perf_permitted": false,
+  "perf_stat_stderr": ""
+ },
+ "t16": {
+  "threads": 16,
+  "reps": 5,
+  "total_tokens": 470,
+  "wall_s": 15.4115629196167,
+  "tok_s": 30.49658249792159,
+  "sys_ctxt_delta": 10545586,
+  "proc_voluntary_delta": 475,
+  "proc_nonvoluntary_delta": 0,
+  "proc_cpu_s": 100.11,
+  "perf_permitted": false,
+  "perf_stat_stderr": ""
+ }
+}

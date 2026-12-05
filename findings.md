@@ -149,3 +149,21 @@ t8 for every quant and collapses at t16: Q4_0 60.70 to 30.20
 (-34.7%). The collapse is a property of the llama.cpp serving
 stack, not of Neoverse V2. Host and execution deviations are
 recorded in LOGBOOK EXP-006. Raw: experiments/exp_006_x86_replication/.
+
+### 2026-12-05 -- EXP-007: the cliff is at 16 threads; it is version- and model-scoped
+
+**Key result:** a dense onset sweep on the 30-vCPU Xeon puts the
+served peak at t14 (75.0 tok/s) with a 59% fall at exactly t16 and
+no recovery through t30: the cliff is an absolute thread-count
+property of the pinned serving stack, not a fraction of core
+count. Profiling shows the signature: system-wide context
+switches rise from ~7 to ~22,400 per generated token at t16 while
+the server's CPU use falls from 8.0 to 6.5 cores. The collapse
+persists under 2 and 4 concurrent clients (t16 aggregate 22-28%
+below t8). Boundaries: at Qwen2.5-7B served throughput is flat
+across t8/t16 (no collapse; the pre-registered prediction was
+refuted), and at llama.cpp master a105b1924 the collapse is
+absent entirely (served t16 86.6 tracks bench 91.0). Full
+narrative: LOGBOOK EXP-007. Raw: experiments/exp_007a_onset/,
+exp_007b_profiling/, exp_007c_concurrency/, exp_007d_model7b/,
+exp_007e_head/.

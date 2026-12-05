@@ -1,0 +1,15 @@
+source_config_sha256: 4e62f35d966a5f863b05175001c372cce1f894a23e2ca454dc52307fd0c130b7
+exp_id: exp_007e_head
+prompt: Explain the difference between a process and a thread in one paragraph.
+n_predict: 128
+repetitions: 5
+seed: 42
+conditions:
+- model_name: qwen2.5-1.5b-instruct-q4_0
+  gguf_path: /home/ubuntu/wattwarden/models/qwen2.5-1.5b-instruct-q4_0.gguf
+  quant: Q4_0
+  threads: 8
+- model_name: qwen2.5-1.5b-instruct-q4_0
+  gguf_path: /home/ubuntu/wattwarden/models/qwen2.5-1.5b-instruct-q4_0.gguf
+  quant: Q4_0
+  threads: 16

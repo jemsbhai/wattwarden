@@ -767,10 +767,10 @@ both architectures (Axion: peak t8 92.8, t16 52.4, -43.5%).
 
 ## EXP-007: strengthening arms for the INFOTEH manuscript
 
-**Date:** pre-registered 2026-12-05
+**Date:** pre-registered 2026-12-05; executed 2026-12-05
 **Researcher:** Muntaser Syed
 **Type:** computational
-**Status:** planned
+**Status:** complete
 
 ### Purpose
 Five arms that test the robustness and shape of the EXP-002/EXP-006
@@ -821,3 +821,56 @@ except EXP-007e, which is the version arm.
   exp_007c_concurrency/, exp_007d_model7b/, exp_007e_head/
 - scripts/exp007_concurrency.py, scripts/exp007_profiling.py
 - configs/exp007_onset.yaml, exp007_model7b.yaml, exp007_head.yaml
+
+### Results (2026-12-05)
+
+- **EXP-007a onset (CONFIRMS the absolute-threshold reading).**
+  Served Q4_0 (tok/s, mean of 5): t8 57.50, t10 65.60, t12 71.73,
+  t14 75.02 (peak), t16 30.55, t20 26.51, t24 23.61, t30 19.88.
+  Throughput rises smoothly to t14, falls 59% at t16, and never
+  recovers through t30 on a 30-vCPU host. The cliff sits between
+  14 and 16 threads independent of core count. Note: EXP-006's
+  "peak at t8" was the resolution of its coarse grid {1,2,4,8,16};
+  the dense grid locates the true peak at t14.
+- **EXP-007b profiling (characterization).** At t8 the server uses
+  8.0 cores of CPU while serving (65.6 CPU-s over 8.2 s wall) and
+  the system sees ~7 context switches per generated token. At t16
+  the server uses 6.5 cores (100.1 CPU-s over 15.4 s wall),
+  per-token CPU time rises ~1.5x, output halves, and system-wide
+  context switches explode to ~22,400 per token (~0.7M/s). The
+  server main thread's own voluntary switches are unchanged
+  (~1/token) and nonvoluntary switches are ~0 in both conditions,
+  so the churn is in the worker threads, not the client or the
+  accepting thread. Consistent with thread-pool scheduling churn
+  at >=16 threads; a causal chain is not claimed. perf stat was
+  not permitted inside the VM, so perf counters are absent by
+  environment, as the pre-registration allowed.
+- **EXP-007c concurrency (prediction CONFIRMED).** Aggregate
+  served throughput: 2 clients, t8 73.78 vs t16 52.84 tok/s;
+  4 clients, t8 109.44 vs t16 85.32. Concurrency raises aggregate
+  throughput at both thread counts, but t16 stays 22-28% below
+  t8. The collapse persists under concurrent load.
+- **EXP-007d second model (prediction REFUTED on the served
+  side).** Qwen2.5-7B Q4_0: bench t8 15.01, t16 23.02 (scales);
+  served t8 14.82, t16 15.04 (flat, no collapse). At 7B the
+  divergence changes form: served throughput saturates at the
+  t8 level and ignores added threads instead of collapsing.
+  The cliff is a small-model phenomenon in this data: at 1.5B
+  the per-token work is small enough for the serving overhead
+  term to dominate.
+- **EXP-007e version check.** At llama.cpp master a105b1924
+  (2026-12-05), bench Q4_0 t8 60.82, t16 91.01; served t8 58.90,
+  t16 86.63. Served tracks the benchmark and the collapse is
+  ABSENT at HEAD. The divergence is a property of the pinned
+  commit 6fed9f6ff, not of the current code; the manuscript
+  scopes its claims accordingly.
+
+### Deviations from the pre-registration
+
+- EXP-007d: the upstream 7B Q4_0 GGUF ships as two shards; the
+  sweep config path points at the first shard (llama.cpp loads
+  both). Model, quant, and protocol unchanged.
+- Host was a second rented instance of the same class and region
+  as EXP-006; absolute rates differ ~5% between the two rentals
+  (EXP-006 t8 60.70 vs EXP-007a t8 57.50), which is why all
+  EXP-007 comparisons are within-instance.
